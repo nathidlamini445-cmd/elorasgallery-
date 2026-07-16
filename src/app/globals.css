@@ -1,0 +1,204 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #1a1a1a;
+  --foreground: #e8e2d6;
+  --muted: #a89880;
+  --accent: #c9a96e;
+  --surface: #222222;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-top: env(safe-area-inset-top, 0px);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  min-height: 100dvh;
+  min-height: 100svh;
+  padding-bottom: var(--safe-bottom);
+}
+
+::selection {
+  background: rgba(201, 169, 110, 0.35);
+  color: #1a1a1a;
+}
+
+.marble-bg {
+  background-color: #1a1a1a;
+  background-image:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.03) 25%, transparent 25%),
+    linear-gradient(225deg, rgba(255, 255, 255, 0.02) 25%, transparent 25%),
+    linear-gradient(45deg, rgba(255, 255, 255, 0.02) 25%, transparent 25%),
+    linear-gradient(
+      180deg,
+      rgba(201, 169, 110, 0.04) 0%,
+      transparent 40%,
+      rgba(0, 0, 0, 0.25) 100%
+    );
+  background-size: 60px 60px, 60px 60px, 60px 60px, 100% 100%;
+}
+
+/* Bright white Greek marble for The Gallery slide page */
+.bg-white-marble {
+  background-color: #faf8f4;
+  background-image:
+    linear-gradient(135deg, rgba(201, 169, 110, 0.04) 25%, transparent 25%),
+    linear-gradient(225deg, rgba(42, 34, 24, 0.03) 25%, transparent 25%),
+    linear-gradient(45deg, rgba(201, 169, 110, 0.03) 25%, transparent 25%),
+    radial-gradient(ellipse 80% 50% at 50% 0%, rgba(255, 255, 255, 0.9), transparent 55%),
+    linear-gradient(180deg, #ffffff 0%, #faf8f4 45%, #f3eee6 100%);
+  background-size: 60px 60px, 60px 60px, 60px 60px, 100% 100%, 100% 100%;
+}
+
+.museum-atmosphere {
+  background-color: #1a1a1a;
+  background-image:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.03) 25%, transparent 25%),
+    linear-gradient(225deg, rgba(255, 255, 255, 0.02) 25%, transparent 25%),
+    linear-gradient(45deg, rgba(255, 255, 255, 0.02) 25%, transparent 25%),
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(201, 169, 110, 0.08), transparent 55%),
+    linear-gradient(180deg, #1c1c1c 0%, #141414 100%);
+  background-size: 60px 60px, 60px 60px, 60px 60px, 100% 100%, 100% 100%;
+}
+
+.photo-wash-hero {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(10, 10, 10, 0.55) 0%,
+      rgba(10, 10, 10, 0.2) 35%,
+      rgba(10, 10, 10, 0.45) 65%,
+      rgba(10, 10, 10, 0.88) 100%
+    ),
+    radial-gradient(
+      ellipse 90% 55% at 50% 100%,
+      rgba(0, 0, 0, 0.55),
+      transparent 70%
+    );
+}
+
+@media (max-width: 640px) {
+  .photo-wash-hero {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(10, 10, 10, 0.6) 0%,
+        rgba(10, 10, 10, 0.25) 32%,
+        rgba(10, 10, 10, 0.55) 58%,
+        rgba(10, 10, 10, 0.92) 100%
+      );
+  }
+}
+
+.photo-wash-section {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(18, 18, 18, 0.92) 0%,
+      rgba(18, 18, 18, 0.88) 50%,
+      rgba(18, 18, 18, 0.94) 100%
+    );
+}
+
+.photo-wash-soft {
+  background:
+    linear-gradient(
+      105deg,
+      rgba(18, 18, 18, 0.94) 0%,
+      rgba(18, 18, 18, 0.78) 50%,
+      rgba(18, 18, 18, 0.7) 100%
+    );
+}
+
+.photo-spotlight {
+  position: relative;
+}
+
+.photo-spotlight::before {
+  content: "";
+  position: absolute;
+  inset: -14% -10% -6%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(201, 169, 110, 0.12) 0%,
+    rgba(201, 169, 110, 0.04) 40%,
+    transparent 70%
+  );
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.9;
+  transition: opacity 0.6s ease;
+}
+
+.photo-spotlight:hover::before {
+  opacity: 1;
+}
+
+.frame-mat {
+  background: linear-gradient(145deg, #2a2a2a 0%, #161616 100%);
+  border: 1px solid rgba(201, 169, 110, 0.22);
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.5),
+    0 20px 48px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.masonry {
+  column-count: 1;
+  column-gap: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .masonry {
+    column-count: 2;
+    column-gap: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .masonry {
+    column-count: 3;
+    column-gap: 2rem;
+  }
+}
+
+.masonry-item {
+  break-inside: avoid;
+  margin-bottom: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .masonry-item {
+    margin-bottom: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .masonry-item {
+    margin-bottom: 2rem;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.safe-px {
+  padding-left: max(1.25rem, env(safe-area-inset-left));
+  padding-right: max(1.25rem, env(safe-area-inset-right));
+}
+
+.safe-pt-nav {
+  padding-top: max(1.25rem, calc(env(safe-area-inset-top) + 0.5rem));
+}
